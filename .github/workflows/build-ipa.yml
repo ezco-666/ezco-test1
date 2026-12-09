@@ -1,0 +1,41 @@
+name: Build Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Build FreeGPS.app (Release, unsigned)
+        run: |
+          xcodebuild \
+            -project FreeGPS.xcodeproj \
+            -scheme FreeGPS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package signable IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/Build/Products/Release-iphoneos/FreeGPS.app build/Payload/
+          cd build && zip -r ../FreeGPS-unsigned.ipa Payload
+
+      - name: Upload FreeGPS-unsigned.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreeGPS-unsigned-ipa
+          path: FreeGPS-unsigned.ipa

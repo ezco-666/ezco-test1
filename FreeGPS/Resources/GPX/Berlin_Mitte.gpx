@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="FreeGPS iOS" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Berlin Mitte Sightseeing</name>
+  </metadata>
+  <trk>
+    <name>Berlin Mitte Sightseeing</name>
+    <trkseg>
+      <trkpt lat="52.516275" lon="13.377704">
+        <ele>36.0</ele>
+        <name>Brandenburger Tor</name>
+      </trkpt>
+      <trkpt lat="52.518620" lon="13.376187">
+        <ele>36.0</ele>
+        <name>Reichstagsgebäude</name>
+      </trkpt>
+      <trkpt lat="52.517037" lon="13.388860">
+        <ele>35.0</ele>
+        <name>Friedrichstraße / Unter den Linden</name>
+      </trkpt>
+      <trkpt lat="52.519444" lon="13.401389">
+        <ele>35.0</ele>
+        <name>Berliner Dom</name>
+      </trkpt>
+      <trkpt lat="52.521918" lon="13.413215">
+        <ele>37.0</ele>
+        <name>Alexanderplatz</name>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
