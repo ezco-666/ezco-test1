@@ -1,4 +1,4 @@
-name: Build Unsigned IPA
+name: Build EZCO GPS Unsigned IPA
 
 on:
   workflow_dispatch:
@@ -20,11 +20,11 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
-      - name: Build FreeGPS.app (Release, unsigned)
+      - name: Build EZCO GPS (Release, unsigned)
         run: |
           xcodebuild \
-            -project FreeGPS.xcodeproj \
-            -scheme FreeGPS \
+            -project Locus.xcodeproj \
+            -target Locus \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -35,11 +35,11 @@ jobs:
       - name: Package signable IPA
         run: |
           mkdir -p build/Payload
-          cp -R build/Build/Products/Release-iphoneos/FreeGPS.app build/Payload/
-          cd build && zip -r ../FreeGPS-unsigned.ipa Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app build/Payload/
+          cd build && zip -r ../EZCO-GPS-unsigned.ipa Payload
 
-      - name: Upload FreeGPS-unsigned.ipa
+      - name: Upload EZCO-GPS-unsigned.ipa
         uses: actions/upload-artifact@v4
         with:
-          name: FreeGPS-unsigned-ipa
-          path: FreeGPS-unsigned.ipa
+          name: EZCO-GPS-unsigned-ipa
+          path: EZCO-GPS-unsigned.ipa
